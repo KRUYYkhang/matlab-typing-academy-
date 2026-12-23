@@ -56,6 +56,13 @@ export class TypingEngine {
     while (this.pos && !/\s/.test(this.typed.at(-1))) this.typed.pop();
   }
 
+  // Stops the clock at once. The next key starts it again, and the time between is not counted.
+  pause() {
+    if (this.done || this.last === null) return;
+    this.#touch();
+    this.last = null;
+  }
+
   stats() {
     const running = this.last === null || this.done ? 0 : Math.min(this.now() - this.last, IDLE_MS);
     const ms = this.active + running;

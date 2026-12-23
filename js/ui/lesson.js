@@ -24,7 +24,6 @@ export async function lessonView(id, stepId, reload) {
     const done = progress().lessons[id]?.steps ?? {};
     stepper.replaceChildren(...STEPS.map((s, i) => h('li', {}, h('a', {
       href: `#/lesson/${id}/${s.id}`, class: done[s.id] && 'done', 'aria-current': s === step && 'step',
-      'aria-label': `Step ${i + 1}, ${s.name}${done[s.id] ? ', done' : ''}`,
     }, h('span', {}, done[s.id] ? '✓' : i + 1), h('span', { class: 'name' }, s.name)))));
   };
   drawStepper();

@@ -46,6 +46,7 @@ a.lesson-card:hover h3 { color: var(--accent); }
 .sheet { background: var(--code); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .sheet-head .btn { margin-left: auto; }
+.sheet-head strong { min-width: 0; overflow-wrap: anywhere; }
 .listing { position: relative; margin: 0; padding: 14px 0; list-style: none; overflow-x: auto; font: var(--code-size)/1.8 var(--mono); font-variant-ligatures: none; white-space: pre; tab-size: 4; }
 .listing .ln { position: relative; min-width: max-content; padding: 0 24px 0 calc(2.6em + 12px); }
 .listing .ln::before { content: attr(data-n); position: absolute; left: 0; width: 2em; text-align: right; color: var(--muted); font-size: 0.75em; line-height: 2.4; }

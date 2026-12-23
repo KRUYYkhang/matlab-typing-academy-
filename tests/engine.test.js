@@ -101,3 +101,16 @@ test('indentation is filled in, is not counted as speed, and can be retyped', ()
   e.backspace();
   assert.equal(type(' y;\nend'), 'done');
 });
+
+test('pausing stops the clock at once and the next key starts it again', () => {
+  const { e, type, clock } = make('abcd');
+  type('ab', 1000);
+  clock.t += 500;
+  e.pause();
+  clock.t += 8000;
+  assert.equal(e.stats().ms, 1500);
+  type('c', 0);
+  assert.equal(e.keys.c.timed, 0);
+  type('d', 1000);
+  assert.equal(e.stats().ms, 2500);
+});

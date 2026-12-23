@@ -23,3 +23,9 @@ Decisions:
 - **My texts** uses the same typing exercise as lessons (`js/ui/exercise.js`). Long lines wrap. Curly quotes, long dashes and tabs are replaced by signs a keyboard can type.
 - **Indentation** after Enter is filled in, as in an editor, and is not counted as speed.
 - **Fixed:** when the browser refused one save (for example, storage full), older progress could have been treated as empty and overwritten.
+
+## 24 December 2026, release audit
+
+- **Fixed:** the clock kept running for up to 10 seconds after leaving the typing area, which lowered the speed.
+- **Fixed:** a long text name without spaces made the page scroll sideways.
+- **Fixed:** lesson step names for screen readers did not match the visible text.

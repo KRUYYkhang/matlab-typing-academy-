@@ -201,6 +201,8 @@ export function createTypingArea({ code, fileName, tag, copyLabel, wrap, plain, 
   input.addEventListener('blur', () => {
     area.classList.remove('live');
     document.body.classList.remove('typing');
+    engine.pause();
+    drawStats();
     drawCoach();
   });
   // A click starts typing. Dragging selects code to copy, so it must not move the focus.
