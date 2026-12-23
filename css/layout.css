@@ -1,0 +1,59 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 17px/1.6 var(--ui); }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+h1 { font-size: clamp(25px, 4vw, 34px); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.3; }
+h3 { font-size: 17px; }
+p { max-width: 68ch; }
+a { color: var(--teal); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus, h1:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: 16px; top: -60px; z-index: 5; padding: 10px 16px; background: var(--accent); color: var(--on-accent); border-radius: 8px; }
+.skip:focus { top: 12px; }
+
+.top { display: flex; align-items: center; gap: 32px; padding: 10px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; color: var(--text); text-decoration: none; }
+.brand-key { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-bottom: 4px solid var(--accent); border-radius: 8px; color: var(--accent); font: 600 14px var(--mono); }
+.nav { display: flex; gap: 8px; }
+.nav a { display: grid; place-items: center; min-height: 44px; padding: 0 12px; color: var(--text); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
+.icon-btn { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+
+main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 40px; }
+.foot { padding: 16px clamp(16px, 3vw, 40px) 24px; color: var(--muted); font-size: 14px; text-align: center; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.stack > * { min-width: 0; }
+.tight { gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+
+/* Main column first, side column second. They stack on tablets and phones. */
+.split { display: grid; gap: 24px; align-items: start; }
+.split > * { min-width: 0; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+@media (min-width: 1000px) {
+  .split { grid-template-columns: minmax(0, 1fr) 340px; }
+}
+
+/* While someone types, everything except the code steps back. */
+.top, .foot, .fades { transition: opacity 0.25s; }
+.typing .top, .typing .foot, .typing .fades { opacity: 0.35; }
+.typing .top:is(:hover, :focus-within), .typing .fades:is(:hover, :focus-within) { opacity: 1; }
+
+@media (max-width: 700px) {
+  main { padding-top: 20px; }
+  .top { padding-block: 6px; }
+  .nav { position: fixed; inset: auto 0 0; z-index: 4; gap: 0; background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .nav a { flex: 1; min-height: 54px; border-bottom: 0; border-top: 3px solid transparent; font-size: 15px; }
+  .foot { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

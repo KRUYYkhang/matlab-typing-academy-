@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Typing Academy</title>
+<meta name="description" content="Practise typing real MATLAB code and learn what it does.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<script>
+// Runs before the page is drawn, so the wrong theme never flashes.
+try {
+  const t = JSON.parse(localStorage.getItem('mta.settings') || '{}').theme;
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+} catch {}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/"><span class="brand-key" aria-hidden="true">&gt;&gt;</span><span>MATLAB Typing Academy</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/lesson/01-stress-in-a-bar" data-nav="lesson">Lesson</a>
+    <a href="#/custom" data-nav="custom">My texts</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+  </nav>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch between dark and light theme">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg>
+  </button>
+</header>
+<p class="notice" id="save-warning" role="alert" hidden>This browser could not save your latest changes. They will be lost when you close the page. If you have many texts, delete some.</p>
+<main id="main" tabindex="-1">
+  <div class="card" id="boot">
+    <h1>The app has not started</h1>
+    <p>If you opened <code>index.html</code> by double-clicking it, close this tab and double-click <code>start.bat</code> instead. Browsers block this kind of app when it is opened as a plain file.</p>
+    <noscript><p>JavaScript is turned off. This site needs it.</p></noscript>
+  </div>
+</main>
+<footer class="foot">Progress is saved only in this browser. This site does not run MATLAB. Not affiliated with MathWorks.</footer>
+</body>
+</html>

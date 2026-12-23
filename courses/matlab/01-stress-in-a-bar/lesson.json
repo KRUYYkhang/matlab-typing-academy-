@@ -1,0 +1,90 @@
+{
+  "title": "Axial stress in a round bar",
+  "objective": "Find the normal stress in a round bar from its load and diameter, and print it in megapascals.",
+  "verified": null,
+  "figure": "Side view of a round bar of diameter d. Two equal forces F pull its ends apart along the axis.",
+  "concept": [
+    "A force F pulls on a bar along its axis. The bar resists over its whole cross-section, so the stress is the force divided by the area: σ = F / A.",
+    "The section is a circle of diameter d, so A = π d² / 4. With F in newtons and d in metres, the stress comes out in pascals. Engineers usually read it in megapascals: 1 MPa = 1 000 000 Pa.",
+    "This is the average stress. It is a good value away from the ends, where the load is applied."
+  ],
+  "syntax": [
+    { "code": "%", "text": "Starts a comment. MATLAB ignores the rest of the line." },
+    { "code": "=", "text": "Stores the value on the right under the name on the left." },
+    { "code": ";", "text": "At the end of a line, stops MATLAB from printing the result." },
+    { "code": "20e-3", "text": "Means 20 × 10⁻³, which is 0.02." },
+    { "code": "^", "text": "Raises to a power. It is worked out before * and /." },
+    { "code": "%.2f", "text": "Inside fprintf, prints a number with two decimals." }
+  ],
+  "docs": [
+    { "label": "MATLAB operators and special characters", "url": "https://www.mathworks.com/help/matlab/matlab_prog/matlab-operators-and-special-characters.html" },
+    { "label": "fprintf", "url": "https://www.mathworks.com/help/matlab/ref/fprintf.html" }
+  ],
+  "predict": [
+    {
+      "id": "p1",
+      "question": "What does line 7 print?",
+      "options": ["Stress = 38.2 MPa", "Stress = 38.20 MPa", "Stress = 38.1972 MPa"],
+      "answer": 1,
+      "why": "%.2f always prints exactly two decimals, so the value 38.1972 appears as 38.20."
+    },
+    {
+      "id": "p2",
+      "question": "Which lines print something in the Command Window?",
+      "options": ["Only line 7", "Lines 2 to 7", "Lines 1 and 7"],
+      "answer": 0,
+      "why": "Line 1 is a comment. Lines 2 to 6 end their command with a semicolon, which hides the result."
+    },
+    {
+      "id": "p3",
+      "question": "You double the diameter and keep the same force. What happens to the stress?",
+      "options": ["It is divided by 2", "It does not change", "It is divided by 4"],
+      "answer": 2,
+      "why": "The area depends on d². Twice the diameter gives four times the area, so a quarter of the stress."
+    }
+  ],
+  "output": "Stress = 38.20 MPa",
+  "workspace": [
+    ["F", "12000"], ["d", "0.0200"], ["A", "3.1416e-04"], ["sigma", "3.8197e+07"], ["sigma_MPa", "38.1972"]
+  ],
+  "meaning": [
+    "Check it by hand in millimetres. The area is π × 20² / 4 ≈ 314.16 mm², and 12 000 N / 314.16 mm² ≈ 38.20 N/mm². One N/mm² is one MPa, so the two answers agree.",
+    "Is 38 MPa a lot? Common structural steel starts to yield at roughly 250 MPa, so a bar of that steel would be far from yielding."
+  ],
+  "complete": [
+    { "id": "c1", "line": 4, "before": "A = pi*d", "after": "2/4;", "accept": ["^", ".^"], "hint": "Which symbol raises d to a power?" },
+    { "id": "c2", "line": 5, "before": "sigma = ", "after": ";", "accept": ["F/A", "F./A"], "hint": "Stress is force divided by area." },
+    { "id": "c3", "line": 6, "before": "sigma_MPa = sigma/", "after": ";", "accept": ["1e6", "1E6", "1e+6", "10^6", "1000000"], "hint": "How many pascals are in one megapascal?" },
+    { "id": "c4", "line": 7, "before": "fprintf('Stress = %", "after": " MPa\\n', sigma_MPa)", "accept": [".2f", "0.2f"], "hint": "Two decimals, fixed-point. The % is already there." }
+  ],
+  "debug": [
+    {
+      "id": "d1",
+      "line": 4,
+      "broken": "a = pi*d^2/4;",
+      "symptom": "MATLAB stops at line 5 with an error like: Unrecognized function or variable 'A'.",
+      "fixes": [
+        { "line": 4, "accept": ["A = pi*d^2/4", "A = pi*(d^2)/4", "A = (pi*d^2)/4", "A = pi/4*d^2", "A = pi*d*d/4", "A = pi*d.^2/4"] },
+        { "line": 5, "accept": ["sigma = F/a", "sigma = F./a"] }
+      ],
+      "why": "MATLAB is case-sensitive: a and A are two different names. Line 4 stored the area in a, so A did not exist when line 5 asked for it."
+    },
+    {
+      "id": "d2",
+      "line": 3,
+      "broken": "d = 20;",
+      "symptom": "No error, but the script prints: Stress = 0.00 MPa",
+      "fixes": [
+        { "line": 3, "accept": ["d = 20e-3", "d = 20E-3", "d = 0.02", "d = .02", "d = 0.020", "d = 2e-2", "d = 20/1000", "d = 20*1e-3", "d = 20*10^-3"] }
+      ],
+      "why": "The comment says metres, but 20 is the value in millimetres. MATLAB does not know about units, so it calculated the stress in a bar 20 metres wide."
+    }
+  ],
+  "practice": {
+    "id": "x1",
+    "task": "Write a new script for a round bar with a diameter of 16 mm that carries 25 kN. Print the stress in MPa with two decimals. Try it without looking back.",
+    "answer": 124.34,
+    "tolerance": 0.011,
+    "unit": "MPa"
+  }
+}
