@@ -1,0 +1,17 @@
+{
+  "words": ["abs", "acos", "all", "any", "area", "asin", "atan2", "axis", "bar", "break", "case", "ceil", "cell", "clc", "clear", "close", "conj", "contains", "cos", "cross", "cumsum", "det", "diag", "diff", "disp", "dot", "double", "eig", "else", "end", "exp", "eye", "factor", "false", "fft", "figure", "find", "fix", "flip", "floor", "for", "fplot", "fprintf", "function", "fzero", "gca", "gcf", "grid", "help", "hold", "hypot", "if", "imag", "inf", "input", "integral", "interp1", "inv", "isempty", "isnan", "join", "kron", "legend", "length", "linspace", "load", "log", "logical", "max", "mean", "median", "mesh", "min", "mod", "NaN", "norm", "num2str", "numel", "ode45", "ones", "plot", "polyfit", "polyval", "quiver", "rand", "rank", "real", "rem", "reshape", "round", "save", "sign", "sin", "size", "sort", "sqrt", "std", "strjoin", "subplot", "sum", "surf", "switch", "tan", "tic", "title", "toc", "trapz", "true", "var", "while", "who", "xlabel", "ylabel", "zeros", "zoom", "jet"],
+  "lessons": [
+    { "id": "1", "name": "F and J", "keys": "fj" },
+    { "id": "2", "name": "Home row", "keys": "asdfghjkl" },
+    { "id": "3", "name": "Top row", "keys": "qwertyuiop" },
+    { "id": "4", "name": "Bottom row", "keys": "zxcvbnm" },
+    { "id": "5", "name": "Numbers", "keys": "0123456789" },
+    { "id": "6", "name": "Store a value", "keys": "=;" },
+    { "id": "7", "name": "Brackets", "keys": "()[]" },
+    { "id": "8", "name": "Arithmetic", "keys": "+-*/^\\" },
+    { "id": "9", "name": "Dots, commas, colons", "keys": ".,:" },
+    { "id": "10", "name": "Text and printing", "keys": "'\"%" },
+    { "id": "11", "name": "Compare and decide", "keys": "<>~=&|" },
+    { "id": "12", "name": "Cells and functions", "keys": "{}@" }
+  ]
+}

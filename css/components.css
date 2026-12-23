@@ -10,11 +10,7 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: 0.94em
 .btn.slim { min-height: 44px; padding: 4px 14px; font-size: 15px; font-weight: 500; }
 
 .tag { padding: 2px 12px; border: 1px dashed var(--muted); border-radius: 999px; color: var(--muted); font-size: 14px; }
-.tag.verified { border: 1px solid var(--ok); color: var(--ok); }
 
-/* Home */
-.hero { display: flex; flex-direction: column; gap: 18px; background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
-.hero-code { padding: 14px 18px; background: var(--code); border: 1px solid var(--line); border-radius: 10px; font: clamp(16px, 2.4vw, 21px)/1.5 var(--mono); font-variant-ligatures: none; overflow-x: auto; white-space: pre; }
 .bar { flex: 1 1 200px; }
 .bar i { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .bar b { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
@@ -25,22 +21,7 @@ code { font-family: var(--mono); font-variant-ligatures: none; font-size: 0.94em
 .days li { padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; }
 .days .on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .lesson-card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); text-decoration: none; }
-a.lesson-card { border: 2px solid var(--accent); }
 a.lesson-card:hover h3 { color: var(--accent); }
-.lesson-card.planned { background: transparent; border-style: dashed; }
-
-/* Lesson steps */
-.steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-.steps a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-bottom-width: 4px; border-radius: 9px; background: var(--panel); color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
-.steps a:hover { color: var(--text); }
-.steps .done { color: var(--ok); }
-.steps [aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
-.steps [aria-current]:hover { color: var(--on-accent); }
-@media (max-width: 700px) {
-  .steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .steps a { padding: 0; }
-  .steps .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 
 /* Code */
 .sheet { background: var(--code); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -57,7 +38,6 @@ a.lesson-card:hover h3 { color: var(--accent); }
 .tok-comment { color: var(--muted); font-style: italic; }
 .tok-string { color: var(--teal); }
 .tok-number { color: var(--accent); }
-.output { padding: 14px 20px; font: 17px/1.6 var(--mono); font-variant-ligatures: none; overflow-x: auto; white-space: pre; }
 
 /* Typing area */
 .typing-area { cursor: text; }
@@ -92,35 +72,10 @@ kbd { padding: 1px 8px; border: 1px solid var(--edge); border-bottom-width: 3px;
 }
 .result { border-color: var(--ok); }
 
-/* Learn, output */
-.figure svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
-.fig-force { color: var(--accent); }
-.fig-body { color: var(--teal); }
-.defs { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: baseline; }
-.defs dt { font-family: var(--mono); font-variant-ligatures: none; color: var(--teal); font-weight: 600; }
-.vars { width: 100%; border-collapse: collapse; font: 16px/1.5 var(--mono); font-variant-ligatures: none; }
-.vars th, .vars td { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
-.vars td { text-align: right; }
-.vars thead th { color: var(--muted); font: 14px var(--ui); }
-.vars thead th:last-child { text-align: right; }
-
-/* Questions */
-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-/* Floating takes the legend off the border and into the card. */
-legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 18px; }
-.options { display: grid; gap: 10px; }
-.option { min-height: 50px; padding: 10px 16px; text-align: left; background: var(--code); border: 1px solid var(--edge); border-radius: 10px; }
-.option:hover:not(:disabled) { border-color: var(--accent); }
-.option:disabled { cursor: default; opacity: 1; color: var(--muted); border-color: var(--line); }
-.option.right { border: 2px solid var(--ok); color: var(--text); }
-.option.wrong { border: 2px solid var(--bad); color: var(--text); }
 .field { min-height: 44px; padding: 6px 12px; background: var(--code); border: 1px solid var(--edge); border-radius: 8px; font-family: var(--mono); font-variant-ligatures: none; font-size: 17px; }
 .field.right { border: 2px solid var(--ok); }
 .field.wrong { border: 2px solid var(--bad); }
-.blank { width: 5.6em; min-height: 36px; padding: 0 6px; margin: 2px 0; font-size: 1em; }
-.grow { flex: 1 1 260px; min-width: 0; width: 100%; }
 .feedback:empty { display: none; }
-.feedback strong.good { color: var(--ok); }
 .feedback strong.bad { color: var(--bad); }
 .setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
 .setting:first-of-type { border-top: 0; }
@@ -157,7 +112,6 @@ legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 18px
 
 /* Key signs on buttons */
 .btn { grid-auto-flow: column; gap: 10px; }
-.option { display: flex; align-items: center; gap: 12px; }
 .key-sign { padding: 0 7px; border: 1px solid currentColor; border-radius: 5px; font: 500 12px/1.6 var(--mono); opacity: 0.8; }
 @media (pointer: coarse) { .key-sign { display: none; } }
 
@@ -169,3 +123,13 @@ legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 18px
 .file { max-width: 100%; min-height: 44px; font-size: 15px; }
 .file::file-selector-button { min-height: 44px; margin-right: 12px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
 .break { overflow-wrap: anywhere; }
+
+/* Practice */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs a { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font-size: 16px; font-weight: 500; text-decoration: none; }
+.tabs a:hover { border-color: var(--accent); }
+.tabs [aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+a.lesson-card:hover, .lesson-card[data-next] { border-color: var(--accent); }
+.tabs .new-text { border-style: dashed; border-color: var(--edge); }
+.keys-line { font: 600 17px var(--mono); font-variant-ligatures: none; color: var(--teal); overflow-wrap: anywhere; }
+@media (max-width: 420px) { .nav a { padding: 0 4px; font-size: 14px; } }

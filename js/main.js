@@ -1,8 +1,8 @@
 // Start here: chooses which page to show and applies the settings.
 import { settings, saveSettings } from './progress/store.js';
-import { homeView } from './ui/home.js';
 import { customView } from './ui/custom.js';
-import { lessonView } from './ui/lesson.js';
+import { lessonView, practiceView } from './ui/practice.js';
+import { progressView } from './ui/progress.js';
 import { settingsView } from './ui/settings.js';
 import { h } from './ui/dom.js';
 
@@ -18,13 +18,14 @@ function applySettings() {
   root.style.setProperty('--code-size', `${codeSize}px`);
 }
 
-// Addresses look like #/ , #/settings, #/custom/<text id> and #/lesson/<lesson id>/<step>
+// Addresses look like #/practice/<level>/<number>, #/lesson/<lesson id>, #/custom/<text id>, #/progress and #/settings
 function viewFor(hash) {
-  const [page, id, step] = hash.replace(/^#\/?/, '').split('/');
+  const [page, id, count] = hash.replace(/^#\/?/, '').split('/');
   if (page === 'settings') return settingsView(applySettings);
+  if (page === 'progress') return progressView();
+  if (page === 'lessons' || page === 'lesson') return lessonView(id, show);
   if (page === 'custom') return customView(id, show);
-  if (page === 'lesson' && /^[\w-]+$/.test(id ?? '')) return lessonView(id, step, show);
-  return homeView();
+  return practiceView(id, count, show);
 }
 
 async function show() {
@@ -35,7 +36,7 @@ async function show() {
   } catch (error) {
     console.error(error);
     view = { title: 'Page not loaded', el: h('div', { class: 'card stack tight' }, h('h1', { tabindex: '-1' }, 'This page did not load'),
-      h('p', {}, 'The lesson may not exist, or the connection was lost.'), h('div', {}, h('a', { class: 'btn primary', href: '#/' }, 'Go to Home'))) };
+      h('p', {}, 'The connection may be lost. Check it and try again.'), h('div', {}, h('a', { class: 'btn primary', href: '#/' }, 'Go to Practice'))) };
   }
   if (turn !== latest) { view.cleanup?.(); return; } // a newer page was asked for meanwhile
   cleanup?.();

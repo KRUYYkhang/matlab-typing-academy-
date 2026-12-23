@@ -27,26 +27,34 @@ Or open the folder in VS Code, install the extension "Live Server" and press "Go
 
 Anyone with the link can use the site. Each person's progress and texts stay in their own browser.
 
-## Use it without a mouse
+## How it works
+
+| Page | What you type |
+| --- | --- |
+| Practice | Random MATLAB code. Easy: single lines. Medium: blocks. Advanced: small projects. My weak keys: more of the keys you miss |
+| Lessons | 10 scripts on one topic each, for example "Plot a graph", and 12 keyboard lessons from F and J to symbols |
+| My texts | Your own text or code. Paste it or import a plain text file, up to 5000 characters |
+| Progress | Speed, accuracy, practice days and weak keys |
+
+The `%` lines explain the code. You type them too, so you read while you type.
+
+## Keys
 
 | Where | Keys |
 | --- | --- |
-| Any page | `Enter` goes to the next step |
-| Predict | `1`, `2`, `3` choose an answer |
-| Type | Type the code. `Backspace` fixes, `Ctrl+Backspace` removes a word, `Esc` leaves the typing area |
-| Copy to MATLAB | Drag over the code and press `Ctrl+C`, or press `Ctrl+C` while typing to copy the whole script |
-| After typing | `Enter` continues, `R` types it again |
-| Complete | `Enter` goes to the next blank, then checks |
+| While typing | `Backspace` fixes, `Ctrl+Backspace` removes a word, `Ctrl+C` copies all the code, `Esc` stops |
+| After a text | `Enter` for the next text, `R` to type it again |
 | My texts | `Ctrl+Enter` saves and starts typing |
-| Debug | Type the line number, `Enter`, correct the line, `Enter` |
 
 If `^`, `'` or `"` do not appear at once, Windows is set to ENG INTL. Switch to ENG US, or press Space after the symbol.
 
-## Practise your own text
+## Add your own MATLAB code to the site
 
-Open **My texts**. Paste a text or import a plain text file, give it a name or topic, and press `Ctrl+Enter`.
-For Word or PDF, copy the text and paste it. A text can have up to 5000 characters. Texts stay in your browser and are not uploaded.
-Name it with `.m` at the end to get MATLAB colours.
+The code is in normal MATLAB files in `courses/matlab/`. You can open and run them in MATLAB, one section at a time.
+
+- `topic_lessons.m`, `practice_blocks.m`, `practice_projects.m`: start each text with a line `%% Title`.
+- `practice_lines.m`: under `%% Lines`, write one comment line, then one code line.
+- Use only characters from a US keyboard, no empty lines, and at most 62 characters per line.
 
 ## Folders
 
@@ -55,12 +63,12 @@ index.html            the page
 start.bat, serve.py   open the site on your computer
 css/                  tokens (colours, fonts), layout, components
 js/main.js            chooses the page, applies settings, Enter = next
-js/lesson-rules.js    checks answers by comparing text
+js/practice.js        chooses random code, finds weak keys
 js/custom-text.js     cleans imported text
 js/engine/typing.js   typing engine, knows nothing about MATLAB or the screen
-js/progress/store.js  saves settings and progress in the browser
-js/ui/                pages, lesson steps, typing area, keyboard with hands
-courses/matlab/       course.json and one folder per lesson
+js/progress/store.js  saves settings, progress and texts in the browser
+js/ui/                pages, typing area, keyboard with hands
+courses/matlab/       all MATLAB code to type
 assets/               icon and fonts with their licences
 tests/                automatic tests
 ```
@@ -69,11 +77,10 @@ tests/                automatic tests
 
 They need Node.js 22 or newer. In this folder, run `node --test`.
 
-## Mark a lesson as verified
+## The label "Not yet run in MATLAB"
 
-Only after its `demo.m` has been run in real MATLAB. In `lesson.json`, replace `"verified": null` with the MATLAB
-release, the date and the SHA-256 fingerprint of the code. A test fails if the code changes afterwards.
-Ask Claude to do this and send your MATLAB release and the output.
+All code was run in GNU Octave, a free program that is close to MATLAB but not the same.
+Remove the label (`notRunTag` in `js/ui/dom.js`) only after the four `.m` files have been run in real MATLAB.
 
 ## Start version control (optional, local only)
 

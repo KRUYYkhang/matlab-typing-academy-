@@ -29,3 +29,12 @@ Decisions:
 - **Fixed:** the clock kept running for up to 10 seconds after leaving the typing area, which lowered the speed.
 - **Fixed:** a long text name without spaces made the page scroll sideways.
 - **Fixed:** lesson step names for screen readers did not match the visible text.
+
+## 24 December 2026, typing only
+
+- The owner studies theory in books, so the seven-step course (quizzes, completion, debugging) was removed. It is still in the Git history.
+- The site opens straight into random MATLAB code with three levels. The explanations are `%` comments inside the code, typed like the rest.
+- A lesson is now one commented script on a topic. Keyboard lessons use real MATLAB words and lines, because code cannot be written with only F and J.
+- Weak keys: a key counts after 10 presses and 2 misses. Lines and words with those keys become more likely.
+- All MATLAB code is in normal `.m` files, so it can be run section by section.
+- Progress saved by the earlier version still loads.

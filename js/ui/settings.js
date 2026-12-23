@@ -32,6 +32,6 @@ export function settingsView(applySettings) {
         row('keyboard-pick', 'Keyboard guide', 'US QWERTY, shown under the typing area.', select('keyboard-pick', yesNo, now.keyboard, (v) => change({ keyboard: v === 'true' }))),
         row('hands-pick', 'Hands on the keyboard', 'Shows which finger reaches for the next key.', select('hands-pick', yesNo, now.hands, (v) => change({ hands: v === 'true' }))),
         row('physical-pick', 'Physical keyboard', 'Automatic hides typing on phones and tablets.', select('physical-pick', [['null', 'Automatic'], ['true', 'Attached']], now.physicalKeyboard, (v) => change({ physicalKeyboard: v === 'true' ? true : null }))),
-        row('erase', 'Saved progress', 'Finished steps, answers and typing runs in this browser. Your own texts are kept.', h('div', { class: 'row' }, status, erase)))),
+        row('erase', 'Saved progress', 'Finished lessons and typing runs in this browser. Your own texts are kept.', h('div', { class: 'row' }, status, erase)))),
   };
 }

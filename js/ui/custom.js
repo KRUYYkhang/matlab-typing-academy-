@@ -1,7 +1,7 @@
 // "My texts": paste or import a text, save it, and type it.
 import { MAX_CHARS, cleanText, decodeFile, unusualChars } from '../custom-text.js';
 import { texts, saveText, deleteText, recordRun } from '../progress/store.js';
-import { typingExercise } from './exercise.js';
+import { exercisePage } from './exercise.js';
 import { h, keySign } from './dom.js';
 
 export function customView(id, reload) {
@@ -9,21 +9,14 @@ export function customView(id, reload) {
   return item ? typeView(item, reload) : listView();
 }
 
-function typeView(item, reload) {
-  const { body, side, start, cleanup } = typingExercise({
-    code: item.text, fileName: item.name, copyLabel: 'Copy text', wrap: true,
-    plain: !item.name.endsWith('.m'), // colours are for MATLAB files only
-    onDone: (stats, keys) => recordRun('custom', stats, keys),
-    next: () => h('a', { class: 'btn primary', href: '#/custom', 'data-next': true }, 'Back to my texts', keySign('Enter')),
-    reload,
-  });
-  return {
-    title: item.name, nav: 'custom', start, cleanup,
-    el: h('div', { class: 'stack' },
-      h('h1', { tabindex: '-1', class: 'fades' }, item.name),
-      side ? h('div', { class: 'split' }, h('div', { class: 'stack' }, body), h('aside', { class: 'stack' }, side)) : h('div', { class: 'stack' }, body)),
-  };
-}
+const typeView = (item, reload) => exercisePage({
+  title: item.name, nav: 'custom',
+  code: item.text, fileName: item.name, copyLabel: 'Copy text', wrap: true,
+  plain: !item.name.endsWith('.m'), // colours are for MATLAB files only
+  onDone: (stats, keys) => recordRun('custom', stats, keys),
+  next: () => h('a', { class: 'btn primary', href: '#/custom', 'data-next': true }, 'Back to my texts', keySign('Enter')),
+  reload,
+});
 
 function listView() {
   let editing = null;

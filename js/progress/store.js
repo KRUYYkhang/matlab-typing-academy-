@@ -5,8 +5,8 @@ const PROGRESS = 'mta.progress';
 const TEXTS = 'mta.texts';
 const MAX_RUNS = 200;
 
-const emptyProgress = () => ({ version: 1, last: null, lessons: {}, runs: [], keys: {} });
-const defaults = { theme: 'system', codeSize: 20, physicalKeyboard: null, keyboard: true, hands: true };
+const emptyProgress = () => ({ version: 1, runs: [], keys: {}, done: {} });
+const defaults = { theme: 'system', codeSize: 20, physicalKeyboard: null, keyboard: true, hands: true, practice: 'easy' };
 
 const memory = {}; // holds only what the browser refused to save
 
@@ -45,16 +45,10 @@ function update(change) {
   write(PROGRESS, p);
 }
 
-const lessonOf = (p, id) => (p.lessons[id] ??= { steps: {}, answers: {} });
+export const finishLesson = (id) => update((p) => { p.done[id] = true; });
 
-export const visit = (lesson, step) => update((p) => { p.last = { lesson, step }; });
-export const finishStep = (lesson, step) => update((p) => { lessonOf(p, lesson).steps[step] = true; });
-
-// Only the first answer counts, so the score shows what was understood without help.
-export const recordAnswer = (lesson, question, right) => update((p) => { lessonOf(p, lesson).answers[question] ??= right; });
-
-export const recordRun = (lesson, stats, keys) => update((p) => {
-  p.runs.push({ at: Date.now(), lesson, wpm: stats.wpm, accuracy: stats.accuracy, errors: stats.errors, ms: stats.ms });
+export const recordRun = (source, stats, keys) => update((p) => {
+  p.runs.push({ at: Date.now(), source, wpm: stats.wpm, accuracy: stats.accuracy, errors: stats.errors, ms: stats.ms });
   p.runs = p.runs.slice(-MAX_RUNS);
   for (const [ch, k] of Object.entries(keys)) {
     const total = (p.keys[ch] ??= { n: 0, miss: 0, ms: 0, timed: 0, wrote: {} });

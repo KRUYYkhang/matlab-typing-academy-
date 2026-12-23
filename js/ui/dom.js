@@ -10,12 +10,6 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
-export function progressBar(label, done, total) {
-  const fill = h('b');
-  fill.style.width = `${(100 * done) / total}%`;
-  return h('div', { class: 'bar' }, h('span', { class: 'small muted' }, label), h('i', { 'aria-hidden': 'true' }, fill));
-}
-
 // Splits MATLAB code into { text, kind }. Strings are matched first, so a % inside one is not a comment.
 export function tokens(line) {
   const found = [];
@@ -34,7 +28,7 @@ const paint = (line) => tokens(line).map((t) => (t.kind ? h('span', { class: t.k
 // tabindex lets keyboard users scroll long lines sideways.
 export const listing = (lines) =>
   h('div', { class: 'listing', tabindex: '0', role: 'group', 'aria-label': 'MATLAB code' },
-    lines.map((line, i) => h('div', { class: 'ln', 'data-n': i + 1 }, Array.isArray(line) ? line : paint(line))));
+    lines.map((line, i) => h('div', { class: 'ln', 'data-n': i + 1 }, paint(line))));
 
 export function copyButton(text, label = 'Copy code') {
   const button = h('button', { class: 'btn slim', type: 'button', onclick: async () => {
@@ -52,6 +46,5 @@ export function copyButton(text, label = 'Copy code') {
 // The small key sign on buttons that also work with a key. Hidden on touch screens.
 export const keySign = (key) => h('span', { class: 'key-sign', 'aria-hidden': 'true' }, key);
 
-export const verifiedTag = (verified) => verified
-  ? h('span', { class: 'tag verified' }, `Verified in MATLAB ${verified.release}, ${verified.date}`)
-  : h('span', { class: 'tag' }, 'Not yet run in MATLAB');
+// Change this only after the scripts in courses/matlab have been run in real MATLAB.
+export const notRunTag = () => h('span', { class: 'tag' }, 'Not yet run in MATLAB');

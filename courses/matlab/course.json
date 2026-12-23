@@ -1,8 +1,0 @@
-{
-  "title": "MATLAB",
-  "lessons": [
-    { "id": "01-stress-in-a-bar", "title": "Axial stress in a round bar", "topics": "Variables, arithmetic, fprintf", "ready": true },
-    { "id": "02-force-components", "title": "Force components", "topics": "Vectors and trigonometry", "ready": false },
-    { "id": "03-projectile-motion", "title": "Projectile motion", "topics": "Element-wise operators, first plot", "ready": false }
-  ]
-}
