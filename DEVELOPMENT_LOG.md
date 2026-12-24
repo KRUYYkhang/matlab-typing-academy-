@@ -63,3 +63,6 @@ Decisions:
 - **Functions in exercises** stand at the end of a text, because MATLAB before R2024a wants that. `check_matlab` writes them to a temporary script.
 - **Own texts** can have 20000 characters, enough for a real program.
 - **The 7-joint project** checks itself: forward kinematics confirms the angles, and small differences confirm the Jacobian.
+- **Few exercises at one level:** other levels of the same topic fill the text, the nearest first, and a message says so.
+- **Loading:** a short loading text replaces "The app has not started", which appeared for a moment on every visit.
+- **Sound delay:** the owner's computer needs about 50 ms to play any browser sound (measured with `baseLatency` and `outputLatency`), and no browser setting changed that. On our side: the sound card now stays open while the page is visible, and Clicky is loudest after 3 ms instead of 12.

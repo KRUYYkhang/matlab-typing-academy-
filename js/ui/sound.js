@@ -6,7 +6,22 @@ import { applySettings } from './theme.js';
 const SPEED = { '\n': 0.8, ' ': 0.72, back: 1.12 }; // big keys sound lower
 const cache = {};
 let audio;
+let loud;
 let turn = 0;
+
+// Opening the sound card can take 100 ms, so it stays open while the page is visible. The constant signal is far too
+// quiet to hear. Without it, the browser may close the sound card after a silent pause and the next key sounds late.
+function open() {
+  if (!audio) {
+    audio = new AudioContext({ latencyHint: 'interactive' });
+    loud = new GainNode(audio);
+    loud.connect(audio.destination);
+    const quiet = new ConstantSourceNode(audio, { offset: 1e-5 });
+    quiet.connect(audio.destination);
+    quiet.start();
+  }
+  if (audio.state !== 'running') audio.resume().catch(() => {}); // browsers allow this only after a key or a click
+}
 
 function buffers(kind) {
   return (cache[kind] ??= (kind === 'miss' ? [1] : [1, 2, 3, 4]).map((seed) => {
@@ -20,12 +35,10 @@ function buffers(kind) {
 // key: the character, or 'back'. miss: play the sound for a mistake.
 export function playKey(key, miss = false) {
   const { sound, soundKind, volume } = settings();
-  if (!sound || !volume) return;
-  audio ??= new AudioContext({ latencyHint: 'interactive' }); // browsers allow this only after a key or a click
-  if (audio.state !== 'running') audio.resume().catch(() => {});
+  if (!sound) { audio?.suspend(); return; }
+  open();
   const list = buffers(miss ? 'miss' : soundKind);
-  const loud = new GainNode(audio, { gain: volume / 100 });
-  loud.connect(audio.destination);
+  loud.gain.value = volume / 100;
   const source = new AudioBufferSourceNode(audio, { buffer: list[turn++ % list.length], playbackRate: miss ? 1 : SPEED[key] ?? 1 });
   source.connect(loud);
   source.start();
@@ -40,4 +53,8 @@ export function toggleSound() {
 }
 
 document.getElementById('sound').addEventListener('click', toggleSound);
-if (settings().sound) setTimeout(() => { buffers(settings().soundKind); buffers('miss'); }); // ready before the first key
+// Ready before the first key.
+const prepare = () => { if (settings().sound) { buffers(settings().soundKind); buffers('miss'); open(); } };
+setTimeout(prepare);
+addEventListener('pointerdown', prepare);
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio?.suspend(); else prepare(); });

@@ -59,11 +59,15 @@ export function settle(all, choice, changed) {
   return now;
 }
 
+// Some topics have only a few exercises at one level. These fill the text then: other levels of the same topic, the nearest first.
+export const spareFor = (all, choice) => ({ easy: ['medium', 'advanced'], medium: ['easy', 'advanced'], advanced: ['medium', 'easy'] }[choice.level] ?? [])
+  .map((level) => matching(all, { ...choice, level }));
+
 const share = (text, keys) => [...text].filter((ch) => keys.includes(ch)).length / text.length;
 
 // Picks the exercises for one text. The ones shown least often come first, so nothing returns before the rest had a turn.
 // keys are the user's weak keys: with onlyKeys every pick looks for them, otherwise about one in three does.
-export function pick(pool, shown, { keys = '', onlyKeys = false, last = [], random = Math.random } = {}) {
+export function pick(pool, shown, { keys = '', onlyKeys = false, last = [], spare = [], random = Math.random } = {}) {
   if (!pool.length) return [];
   const chosen = [];
   const hasFunction = (x) => /^function/m.test(x.code); // MATLAB wants functions at the end of a script
@@ -71,7 +75,10 @@ export function pick(pool, shown, { keys = '', onlyKeys = false, last = [], rand
   const format = formats[Math.floor(random() * formats.length)];
   let rest = pool.filter((x) => x.format === format);
   let before = last.at(-1);
-  while (rest.length && (!chosen.length || joinCode(chosen).split('\n').length < ROWS_PER_TEXT[format])) {
+  const more = spare.map((list) => list.filter((x) => x.format === format));
+  while (!chosen.length || joinCode(chosen).split('\n').length < ROWS_PER_TEXT[format]) {
+    while (!rest.length && more.length) rest = more.shift().filter((x) => !(hasFunction(x) && chosen.some(hasFunction)));
+    if (!rest.length) break;
     const wantKeys = keys && (onlyKeys || random() < 1 / 3);
     const least = Math.min(...rest.map((x) => shown[x.id] ?? 0));
     const fresh = onlyKeys ? rest : rest.filter((x) => (shown[x.id] ?? 0) === least);

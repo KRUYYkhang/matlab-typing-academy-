@@ -1,5 +1,5 @@
 // Practice: you choose topic, format and difficulty, the library shuffles.
-import { FORMATS, LEVELS, SESSIONS, codeForMatlab, joinCode, matching, pick, pickLong, settle, weakKeys } from '../library.js';
+import { FORMATS, LEVELS, SESSIONS, codeForMatlab, joinCode, matching, pick, pickLong, settle, spareFor, weakKeys } from '../library.js';
 import { markShown, progress, recordRun, saveSettings, settings } from '../progress/store.js';
 import { loadUnits } from './content.js';
 import { typingPage } from './typing-page.js';
@@ -34,7 +34,7 @@ export async function practiceView(number, reload) {
   const minutes = Number(choice.session) || 0;
   const weak = weakKeys(progress().keys);
   if (!trail[at]) {
-    const options = { keys: weak, onlyKeys: choice.keys === 'weak', last: trail[at - 1] ?? [] };
+    const options = { keys: weak, onlyKeys: choice.keys === 'weak', last: trail[at - 1] ?? [], spare: spareFor(all, choice) };
     // 700 characters a minute is faster than 130 WPM.
     // shortcut: a copied timed text can have functions in its middle, which needs MATLAB R2024a. Move them to the end if someone runs timed texts.
     trail[at] = minutes ? pickLong(pool, progress().shown, minutes * 700, options) : pick(pool, progress().shown, options);
@@ -42,11 +42,12 @@ export async function practiceView(number, reload) {
     finished = false;
   }
   const items = trail[at];
+  const filled = choice.level !== 'any' && items.some((x) => x.level !== choice.level);
   return typingPage({
     title: 'Practice', nav: 'practice', left, reload,
     code: joinCode(items), copyText: codeForMatlab(items),
     minutes, exact: choice.session === 'exact', memory: choice.session === 'memory',
-    hint: HINTS[choice.session] ? HINTS[choice.session] : choice.keys !== 'weak' ? '' : weak ? `Your weak keys: ${[...weak].join(' ')}` : 'No weak keys found yet. Type a few texts first.',
+    hint: HINTS[choice.session] ?? (filled ? `This topic has few ${choice.level} exercises, so other levels fill the text.` : choice.keys !== 'weak' ? '' : weak ? `Your weak keys: ${[...weak].join(' ')}` : 'No weak keys found yet. Type a few texts first.'),
     next: `#/practice/${at + 1}`, previous: at > 0 && `#/practice/${at - 1}`,
     kind: choice.session === 'text' ? items[0].format : choice.session,
     record: (stats, engine) => {

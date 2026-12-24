@@ -34,11 +34,14 @@ try {
 </header>
 <p class="notice" id="save-warning" role="alert" hidden>This browser could not save your latest changes. They will be lost when you close the page. If you have many texts, delete some.</p>
 <main id="main" tabindex="-1">
-  <div class="stack page" id="boot">
-    <h1>The app has not started</h1>
-    <p>If you opened <code>index.html</code> by double-clicking it, close this tab and double-click <code>start.bat</code> instead. Browsers block this kind of app when it is opened as a plain file.</p>
+  <div class="stack page">
+    <p id="loading">Loading the exercises</p>
     <noscript><p>JavaScript is turned off. This site needs it.</p></noscript>
   </div>
+  <script>
+  // Opened as a plain file, the browser blocks the app, so only this script can explain it.
+  if (location.protocol === 'file:') document.getElementById('loading').textContent = 'Close this tab and double-click start.bat instead of index.html. Browsers block this kind of app when it is opened as a plain file.';
+  </script>
 </main>
 <footer class="foot">Progress is saved only in this browser. This site does not run MATLAB. Not affiliated with MathWorks.</footer>
 </body>

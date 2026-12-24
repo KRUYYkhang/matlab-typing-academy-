@@ -25,7 +25,7 @@ The goal: get faster at typing and more familiar with MATLAB at the same time, b
 
 ## Rules
 
-- Nothing is pushed or published on GitHub without the owner's explicit approval.
+- Tested changes to this site go online without asking first (owner, 24 December 2026). Anything that deletes data or changes how the site works is discussed before.
 - Never label code as checked in MATLAB before a MATLAB report exists.
 - All exercises are written for this site. Books give topics and ideas only, never their text or code.
 - No frameworks, build tools or paid services. No asset without a clear licence.

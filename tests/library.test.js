@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { codeForMatlab, joinCode, matching, parseUnit, pick, pickLines, pickLong, settle, pickWords, typingPoints, weakKeys, weakPairs } from '../js/library.js';
+import { codeForMatlab, joinCode, matching, parseUnit, pick, pickLines, pickLong, settle, spareFor, pickWords, typingPoints, weakKeys, weakPairs } from '../js/library.js';
 import { tokens } from '../js/matlab-tokens.js';
 
 const read = (f) => readFileSync(new URL(`../courses/matlab/${f}`, import.meta.url), 'utf8');
@@ -103,6 +103,21 @@ test('a text of code has enough lines and at most one function, at its end', () 
     assert.ok(joinCode(items).split('\n').length >= 20);
     const at = items.findIndex((x) => /^function/m.test(x.code));
     assert.ok(at === -1 || at === items.length - 1);
+  }
+});
+
+test('no text of lines or code is short, whatever the choice', () => {
+  for (const u of units) for (const [format, least] of [['line', 7], ['code', 20]]) for (const level of ['easy', 'medium', 'advanced', 'any']) {
+    const choice = settle(practice, { topic: String(u.n), format, level }, 'topic');
+    const pool = matching(practice, choice);
+    for (let i = 0; i < 10; i++) {
+      const items = pick(pool, {}, { spare: spareFor(practice, choice) });
+      const own = pool.filter((x) => x.format === items[0].format);
+      assert.ok(joinCode(items).split('\n').length >= least, `${u.name} ${format} ${level}`);
+      assert.equal(new Set(items).size, items.length);
+      if (items.some((x) => !own.includes(x))) assert.ok(own.filter((x) => !items.includes(x)).every((x) => /^function/m.test(x.code)), 'the chosen level comes first');
+      assert.ok(items.filter((x) => /^function/m.test(x.code)).length <= 1);
+    }
   }
 });
 

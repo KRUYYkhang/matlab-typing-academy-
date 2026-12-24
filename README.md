@@ -29,7 +29,7 @@ The site opens with code on the screen. Press the first key and the clock starts
 
 | Format | Purpose | Length of a text |
 | --- | --- | --- |
-| Line | Learn functions, variables and features | 10 single lines |
+| Line | Learn functions, variables and features | 7 to 10 single lines |
 | Code | Reach one goal | 20 lines or more |
 | Code Block | Model something, for example a feedback control or a prediction | 42 to 77 lines |
 | Project | A complete project | 111 to 204 lines |
