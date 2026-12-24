@@ -1,7 +1,7 @@
 // "My texts": paste or import a text, save it, and type it.
 import { MAX_CHARS, cleanText, decodeFile, unusualChars } from '../custom-text.js';
 import { texts, saveText, deleteText, recordRun } from '../progress/store.js';
-import { exercisePage } from './exercise.js';
+import { typingPage } from './typing-page.js';
 import { h, keySign } from './dom.js';
 
 export function customView(id, reload) {
@@ -9,13 +9,13 @@ export function customView(id, reload) {
   return item ? typeView(item, reload) : listView();
 }
 
-const typeView = (item, reload) => exercisePage({
-  title: item.name, nav: 'custom',
-  code: item.text, fileName: item.name, copyLabel: 'Copy text', wrap: true,
+const typeView = (item, reload) => typingPage({
+  title: item.name, nav: 'custom', reload, notRun: false,
+  left: [h('a', { href: '#/custom' }, 'My texts'), h('strong', { class: 'break' }, item.name)],
+  code: item.text, copyLabel: 'Copy text',
   plain: !item.name.endsWith('.m'), // colours are for MATLAB files only
-  onDone: (stats, keys) => recordRun('custom', stats, keys),
-  next: () => h('a', { class: 'btn primary', href: '#/custom', 'data-next': true }, 'Back to my texts', keySign('Enter')),
-  reload,
+  next: '#/custom', nextLabel: 'Back to my texts',
+  kind: 'custom', record: (stats, engine) => recordRun({ source: 'custom', kind: 'custom' }, stats, engine),
 });
 
 function listView() {
@@ -78,7 +78,7 @@ function listView() {
         if (editing === item.id) edit(null);
         drawList();
       } }, 'Delete');
-      return h('section', { class: 'card stack tight', 'aria-label': item.name },
+      return h('section', { class: 'item stack tight', 'aria-label': item.name },
         h('h3', { class: 'break' }, item.name), h('p', { class: 'small muted' }, `${item.text.length} characters`),
         h('div', { class: 'row' }, h('a', { class: 'btn slim', href: `#/custom/${item.id}` }, 'Type'),
           h('button', { class: 'btn slim', type: 'button', onclick: () => { edit(item); box.focus(); } }, 'Edit'), remove));
@@ -90,11 +90,11 @@ function listView() {
   drawList();
   return {
     title: 'My texts', nav: 'custom', start: () => name.focus({ preventScroll: true }),
-    el: h('div', { class: 'stack' },
+    el: h('div', { class: 'stack page' },
       h('h1', { tabindex: '-1' }, 'My texts'),
-      h('p', { class: 'muted' }, 'Practise with your own code, notes or any topic.'),
+      h('p', { class: 'muted' }, 'Practise with your own code, notes or any topic. A name that ends in .m gets MATLAB colours.'),
       h('div', { class: 'split' },
-        h('form', { class: 'card stack tight', onsubmit: (e) => { e.preventDefault(); save(); }, onkeydown: (e) => {
+        h('form', { class: 'stack tight', onsubmit: (e) => { e.preventDefault(); save(); }, onkeydown: (e) => {
           if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); save(); }
         } },
           title,

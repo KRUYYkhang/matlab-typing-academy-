@@ -98,5 +98,17 @@ export function createKeyboard({ hands = true } = {}) {
   const setHands = (on) => { handLayer.style.display = on ? '' : 'none'; };
   setHands(hands);
   show();
-  return { el: h('div', { class: 'keyboard-box' }, svg), show, setHands };
+  // Heat map: { character: share of presses that were wrong, 0 to 1 }. The two signs of a key count together.
+  function heat(shares) {
+    const most = Math.max(...Object.values(shares), 0.01);
+    for (const key of KEYS) {
+      const signs = key.label === 'Space' ? [' '] : key.label === 'Enter' ? ['\n'] : [key.label, key.shifted];
+      const share = Math.max(0, ...signs.map((ch) => shares[ch] ?? 0));
+      caps[key.id][0].style.setProperty('--heat', `${Math.round((100 * share) / most)}%`);
+    }
+    svg.classList.add('heat');
+    svg.setAttribute('viewBox', `0 0 ${15 * U} ${5 * U}`); // no hands, so no space below the keys
+  }
+
+  return { el: h('div', { class: 'keyboard-box' }, svg), show, setHands, heat };
 }

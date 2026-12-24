@@ -1,27 +1,33 @@
 @font-face { font-family: Inter; src: url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
 
-/* Dark is the default. Light applies when chosen, or when the system asks for it. */
+/* Dark is the default. Light applies when chosen, or when the system asks for it.
+   Comments green, text purple and keywords blue follow the MATLAB editor. */
 :root {
   color-scheme: dark;
-  --bg: #12161c; --panel: #1b222c; --code: #0e1217; --line: #2c3644; --grid: #222b37; --edge: #6d7a8b;
-  --text: #e6e1d6; --muted: #9ba6b5; --accent: #f2a65a; --on-accent: #12161c; --glow: #f2a65a1f;
-  --teal: #5ec4b6; --ok: #8fcb81; --bad: #ff7b85; --on-bad: #12161c;
+  --bg: #1d2126; --bar: #272c33; --line: #3d454f; --edge: #7b8694;
+  --text: #eceff3; --muted: #a9b3bf; --accent: #62b8f5; --on-accent: #0b1a26; --row: #262c34;
+  --comment: #8be09c; --string: #e0b8ff; --keyword: #a3caff; --bad: #ff8f8f; --on-bad: #2a0d0d;
+  --coming: 70%; /* how strong the colours of untyped code are */
   --ui: Inter, system-ui, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', Consolas, monospace;
-  --code-size: 20px;
+  --code-size: 22px;
+  /* MATLAB's own figure colours, used only for how far you have typed. */
+  --parula: linear-gradient(90deg, #4852f4, #2e87f7, #12b1d6, #37c897, #abc739, #fec338, #f9fb15);
 }
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f4ee; --panel: #ffffff; --code: #fffdf8; --line: #ddd6c9; --grid: #f4f0e8; --edge: #7d7666;
-  --text: #1f2630; --muted: #56606d; --accent: #9c4a08; --on-accent: #ffffff; --glow: #9c4a0814;
-  --teal: #14695f; --ok: #24683c; --bad: #b4232f; --on-bad: #ffffff;
+  --bg: #ffffff; --bar: #f0f3f6; --line: #d3d9e0; --edge: #747e8b;
+  --text: #14181d; --muted: #525c68; --accent: #0a5fa3; --on-accent: #ffffff; --row: #f2f6fa;
+  --comment: #0b5a22; --string: #6d129e; --keyword: #0f2ba8; --bad: #b3202c; --on-bad: #ffffff;
+  --coming: 80%;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     color-scheme: light;
-    --bg: #f7f4ee; --panel: #ffffff; --code: #fffdf8; --line: #ddd6c9; --grid: #f4f0e8; --edge: #7d7666;
-    --text: #1f2630; --muted: #56606d; --accent: #9c4a08; --on-accent: #ffffff; --glow: #9c4a0814;
-    --teal: #14695f; --ok: #24683c; --bad: #b4232f; --on-bad: #ffffff;
+    --bg: #ffffff; --bar: #f0f3f6; --line: #d3d9e0; --edge: #747e8b;
+    --text: #14181d; --muted: #525c68; --accent: #0a5fa3; --on-accent: #ffffff; --row: #f2f6fa;
+    --comment: #0b5a22; --string: #6d129e; --keyword: #0f2ba8; --bad: #b3202c; --on-bad: #ffffff;
+    --coming: 80%;
   }
 }

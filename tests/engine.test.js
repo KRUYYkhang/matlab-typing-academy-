@@ -114,3 +114,38 @@ test('pausing stops the clock at once and the next key starts it again', () => {
   type('d', 1000);
   assert.equal(e.stats().ms, 2500);
 });
+
+test('pairs of keys are counted without spaces, and CPM is five times WPM', () => {
+  const { e, type } = make('a = b);');
+  type('a = b(');
+  e.backspace();
+  type(');', 1000);
+  assert.deepEqual(e.pairs, { 'b)': { n: 1, miss: 1 }, ');': { n: 1, miss: 0 } });
+  assert.equal(e.stats().cpm, e.stats().wpm * 5);
+});
+
+test('a line can start again, behind its filled-in spaces', () => {
+  const e = new TypingEngine('if x\n    y\nend', () => 0);
+  for (const ch of 'if x\ny') e.type(ch);
+  assert.equal(e.pos, 10);
+  e.restartLine();
+  assert.equal(e.pos, 9);
+  e.restartLine();
+  assert.equal(e.pos, 9);
+});
+
+test('a timed session ends where it stands, and later keys change nothing', () => {
+  let t = 0;
+  const e = new TypingEngine('abcdef', () => t);
+  e.type('a');
+  t = 3000;
+  e.type('b');
+  t = 5000;
+  e.end();
+  assert.ok(e.done);
+  assert.equal(e.stats().ms, 5000);
+  t = 9000;
+  assert.equal(e.type('c'), 'done');
+  assert.equal(e.pos, 2);
+  assert.equal(e.stats().ms, 5000);
+});

@@ -1,0 +1,18 @@
+[
+  { "n": 1, "name": "First statements", "file": "01_first_statements.m", "adds": "pi sqrt exp log log10 sin cos tan sind cosd tand asind acosd atand atan2d abs round floor ceil fix mod rem hypot disp clear clc atan" },
+  { "n": 2, "name": "Data types and text", "file": "02_data_types_and_text.m", "adds": "class double single char string true false fprintf sprintf num2str str2double upper lower length strlength strcmp strrep strtrim int8 int16 int32 uint8 intmax idivide" },
+  { "n": 3, "name": "Vectors", "file": "03_vectors.m", "adds": "linspace logspace numel zeros ones sum prod mean median std max min sort cumsum diff dot cross norm" },
+  { "n": 4, "name": "Indexing", "file": "04_indexing.m", "adds": "" },
+  { "n": 5, "name": "Matrices", "file": "05_matrices.m", "adds": "eye size reshape magic ind2sub" },
+  { "n": 6, "name": "Array and matrix maths", "file": "06_array_and_matrix_maths.m", "adds": "det eig diag vecnorm inv pinv null svd" },
+  { "n": 7, "name": "Logic", "file": "07_logic.m", "adds": "find any all isempty isnan NaN ismember" },
+  { "n": 8, "name": "Decisions", "file": "08_decisions.m", "adds": "if elseif else switch case otherwise try catch error" },
+  { "n": 9, "name": "Loops", "file": "09_loops.m", "adds": "for while break continue" },
+  { "n": 10, "name": "Functions", "file": "10_functions.m", "adds": "function arrayfun nargin" },
+  { "n": 11, "name": "Plots", "file": "11_plots.m", "adds": "plot xlabel ylabel title legend grid hold axis subplot figure bar scatter semilogx semilogy loglog meshgrid surf contour colorbar zlabel errorbar plot3 view squeeze" },
+  { "n": 12, "name": "Working with data", "file": "12_working_with_data.m", "adds": "table struct cell isfield fieldnames unique accumarray strsplit cellfun movmean setdiff" },
+  { "n": 13, "name": "Numerical methods", "file": "13_numerical_methods.m", "adds": "fzero integral trapz polyfit polyval roots interp1 fminsearch fminbnd polyder poly cumtrapz gradient" },
+  { "n": 14, "name": "Differential equations", "file": "14_differential_equations.m", "adds": "ode45 odeset real" },
+  { "n": 15, "name": "Statistics and signals", "file": "15_statistics_and_signals.m", "adds": "rng rand randn fft randi randperm var mode corrcoef conv histogram ifft tanh" },
+  { "n": 16, "name": "Mechanical engineering", "file": "16_mechanical_engineering.m", "adds": "" }
+]

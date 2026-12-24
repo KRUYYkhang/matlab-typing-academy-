@@ -1,93 +1,59 @@
-// "Practice" opens straight into random MATLAB code. "Lessons" are fixed scripts on one topic, and key drills.
-import { linePairs, pickLines, pickSection, pickWords, sections, weakKeys } from '../practice.js';
-import { finishLesson, progress, recordRun, saveSettings, settings } from '../progress/store.js';
-import { TARGET, copyNote, exercisePage } from './exercise.js';
-import { h, keySign, notRunTag } from './dom.js';
+// Practice: you choose topic, format and difficulty, the library shuffles.
+import { FORMATS, LEVELS, SESSIONS, codeForMatlab, joinCode, matching, pick, pickLong, settle, weakKeys } from '../library.js';
+import { markShown, progress, recordRun, saveSettings, settings } from '../progress/store.js';
+import { loadUnits } from './content.js';
+import { typingPage } from './typing-page.js';
+import { h } from './dom.js';
 
-const LEVELS = [['easy', 'Easy: lines'], ['medium', 'Medium: blocks'], ['advanced', 'Advanced: projects'], ['weak', 'My weak keys']];
-let previous; // title of the last block or project, so it does not come twice in a row
+const trail = []; // the texts of this visit, so Previous can bring them back
+const HINTS = { exact: 'A mistake starts the line again.', memory: 'Read a line, then type its code from memory. A mistake shows it again.' };
+let finished = true; // is the newest text typed to the end?
 
-async function getText(file) {
-  const res = await fetch(`courses/matlab/${file}`);
-  if (!res.ok) throw new Error(`${file}: ${res.status}`);
-  return res.text();
-}
+export async function practiceView(number, reload) {
+  const units = await loadUnits();
+  const all = units.flatMap((u) => u.practice);
+  const choice = settle(all, settings().choice);
+  const at = Number(number ?? Math.max(0, trail.length - (finished ? 0 : 1))) || 0; // no number: the text in progress, or a new one
 
-const nextButton = (href, label) => h('a', { class: 'btn primary', href, 'data-next': true }, label, keySign('Enter'));
-const shared = (reload) => ({ tag: notRunTag(), note: copyNote(), reload });
+  const select = (name, label, options) => h('label', {}, h('span', { class: 'sr-only' }, label),
+    h('select', { onchange: (e) => {
+      saveSettings({ choice: settle(all, { ...settings().choice, [name]: e.target.value }, name) });
+      trail.length = at; // the new choice replaces this text
+      reload();
+    } }, options.map(([v, text]) => h('option', { value: v, selected: v === choice[name] }, text))));
+  const pool = matching(all, choice);
+  const left = [
+    select('topic', 'Topic', [['any', 'Any topic'], ...units.map((u) => [String(u.n), `${u.n}. ${u.name}`])]),
+    select('format', 'Format', [['any', 'Any format'], ...FORMATS]),
+    select('level', 'Difficulty', [['any', 'Any difficulty'], ...LEVELS]),
+    select('keys', 'Keys', [['all', 'All keys'], ['weak', 'My weak keys']]),
+    select('session', 'Session', SESSIONS),
+    h('span', { class: 'muted count' }, `${pool.length} ${pool.length === 1 ? 'exercise' : 'exercises'}`),
+  ];
 
-// Topics first, then keys. Each has an id, a name and either the code or the keys to drill.
-async function loadLessons() {
-  const { words, lessons } = JSON.parse(await getText('keys.json'));
-  const topics = sections(await getText('topic_lessons.m')).map((s, i) => ({ id: `topic-${i + 1}`, name: s.title, code: s.code }));
-  return { words, topics, drills: lessons.map((l) => ({ ...l, id: `key-${l.id}` })) };
-}
-
-export async function practiceView(level, count, reload) {
-  const saved = settings().practice;
-  const mode = LEVELS.some(([id]) => id === level) ? level : saved;
-  if (mode !== saved) saveSettings({ practice: mode });
-
-  const again = `#/practice/${mode}/${(Number(count) || 0) + 1}`; // a new number makes a new text
-  const tabs = h('nav', { 'aria-label': 'Level', class: 'tabs' },
-    LEVELS.map(([id, name]) => h('a', { href: `#/practice/${id}`, 'aria-current': id === mode && 'page' }, name)),
-    h('a', { href: again, class: 'new-text' }, 'New text'));
-
-  let title;
-  let code;
-  if (mode === 'medium' || mode === 'advanced') {
-    const chosen = pickSection(sections(await getText(mode === 'medium' ? 'practice_blocks.m' : 'practice_projects.m')), previous);
-    previous = title = chosen.title;
-    code = chosen.code;
-  } else {
-    const pairs = linePairs(await getText('practice_lines.m'));
-    const keys = mode === 'weak' ? weakKeys(progress().keys) : '';
-    if (mode === 'weak' && !keys) {
-      return { title: 'My weak keys', nav: 'practice', el: h('div', { class: 'stack' }, h('h1', { tabindex: '-1' }, 'My weak keys'), tabs,
-        h('section', { class: 'card stack tight' }, h('h2', {}, 'Not enough typing yet'),
-          h('p', {}, 'Type a few texts first. When you miss the same key several times, this page gives you more code with it.'),
-          h('div', {}, nextButton('#/practice/easy', 'Start with easy lines')))) };
-    }
-    title = keys ? `Weak keys: ${[...keys].join(' ')}` : 'Random lines';
-    code = keys ? pickWords((await loadLessons()).words, 7, keys) + pickLines(pairs, 3, keys) : pickLines(pairs, 4);
+  const minutes = Number(choice.session) || 0;
+  const weak = weakKeys(progress().keys);
+  if (!trail[at]) {
+    const options = { keys: weak, onlyKeys: choice.keys === 'weak', last: trail[at - 1] ?? [] };
+    // 700 characters a minute is faster than 130 WPM.
+    // shortcut: a copied timed text can have functions in its middle, which needs MATLAB R2024a. Move them to the end if someone runs timed texts.
+    trail[at] = minutes ? pickLong(pool, progress().shown, minutes * 700, options) : pick(pool, progress().shown, options);
+    if (!minutes) markShown(trail[at].map((x) => x.id));
+    finished = false;
   }
-  return exercisePage({
-    ...shared(reload), title, nav: 'practice', head: tabs, code, fileName: title,
-    onDone: (stats, keys) => recordRun(mode, stats, keys),
-    next: () => nextButton(again, 'Next text'),
-  });
-}
-
-export async function lessonView(id, reload) {
-  const { words, topics, drills } = await loadLessons();
-  const all = [...topics, ...drills];
-  const at = all.findIndex((l) => l.id === id);
-  if (at === -1) return listView(topics, drills);
-  const lesson = all[at];
-  const following = all[at + 1];
-  return exercisePage({
-    ...shared(reload), title: lesson.name, nav: 'lesson', fileName: lesson.name,
-    code: lesson.code ?? pickWords(words, 7, lesson.keys) + pickLines(linePairs(await getText('practice_lines.m')), 3, lesson.keys),
-    onDone: (stats, keys) => {
-      recordRun(id, stats, keys);
-      if (stats.accuracy >= TARGET) finishLesson(id);
+  const items = trail[at];
+  return typingPage({
+    title: 'Practice', nav: 'practice', left, reload,
+    code: joinCode(items), copyText: codeForMatlab(items),
+    minutes, exact: choice.session === 'exact', memory: choice.session === 'memory',
+    hint: HINTS[choice.session] ? HINTS[choice.session] : choice.keys !== 'weak' ? '' : weak ? `Your weak keys: ${[...weak].join(' ')}` : 'No weak keys found yet. Type a few texts first.',
+    next: `#/practice/${at + 1}`, previous: at > 0 && `#/practice/${at - 1}`,
+    kind: choice.session === 'text' ? items[0].format : choice.session,
+    record: (stats, engine) => {
+      if (at === trail.length - 1) finished = true;
+      const typed = items.filter((_, i) => joinCode(items.slice(0, i + 1)).length <= engine.pos); // a timed session may stop earlier
+      if (minutes) markShown(typed.map((x) => x.id));
+      recordRun({ source: 'practice', kind: choice.session === 'text' ? items[0].format : choice.session, items: typed }, stats, engine);
     },
-    next: () => (following ? nextButton(`#/lesson/${following.id}`, `Next: ${following.name}`) : nextButton('#/lessons', 'Back to lessons')),
   });
-}
-
-function listView(topics, drills) {
-  const { done } = progress();
-  const first = [...topics, ...drills].find((l) => !done[l.id]) ?? topics[0];
-  const cards = (list, text) => h('div', { class: 'cards' }, list.map((l, i) => h('a', { class: 'lesson-card', href: `#/lesson/${l.id}`, 'data-next': l === first },
-    h('p', { class: 'small muted' }, `${i + 1}${done[l.id] ? ' ✓ done' : ''}`), h('h3', {}, l.name), text(l))));
-  return {
-    title: 'Lessons', nav: 'lesson',
-    el: h('div', { class: 'stack' }, h('h1', { tabindex: '-1' }, 'Lessons'),
-      h('p', { class: 'muted' }, 'Each lesson is one script. The % lines explain the code, and you type them too. Reach 95% accuracy to finish a lesson.'),
-      h('h2', {}, 'MATLAB topics'),
-      cards(topics, (l) => h('p', { class: 'small muted' }, `${l.code.split('\n').length} lines`)),
-      h('h2', {}, 'Keyboard'),
-      cards(drills, (l) => h('p', { class: 'keys-line' }, [...l.keys].join(' ')))),
-  };
 }

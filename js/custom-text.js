@@ -1,5 +1,5 @@
 // Prepares pasted or imported text for typing.
-export const MAX_CHARS = 5000; // about 20 minutes of typing, and still fast to draw
+export const MAX_CHARS = 20_000; // about 600 lines of code, and still fast to draw
 
 // Word processors and web pages use signs that no keyboard key produces. This swaps them for the plain ones.
 export const cleanText = (text) => text.normalize('NFC')

@@ -38,3 +38,28 @@ Decisions:
 - Weak keys: a key counts after 10 presses and 2 misses. Lines and words with those keys become more likely.
 - All MATLAB code is in normal `.m` files, so it can be run section by section.
 - Progress saved by the earlier version still loads.
+
+## 24 December 2026, version 2
+
+- **Approved plan:** format, difficulty and mode are independent. Difficulty is a score and length is not part of it.
+- **Typing screen:** the code takes about 80% of a 1536 × 730 window. Cards and the side column are gone. The keyboard guide opens on request.
+- **Keyboard capture:** any key that writes something goes to the code, wherever the focus is. Fields, browser shortcuts and the Tab key keep their meaning.
+- **Shortcuts** use Esc and then a letter, because no browser uses that.
+- **Shuffling** counts how often each exercise was shown and prefers the least shown, so no separate list has to be saved.
+- **A practice text** holds 6 Lines, 3 Codes, 1 Code Block or 1 Project, so single lines are not over in seconds.
+- **Lessons are one text:** four lines, code and a block follow each other without a break.
+- **Old exercises** were relabelled and moved into the units, except a few simple lines that were close to new ones.
+- **Old progress** is copied to `mta.progress.v1`, then used with the new fields. An import keeps the replaced data in `mta.before-import`.
+- **Colours:** comments green, text purple and keywords blue as in the MATLAB editor. The strip above the code uses MATLAB's parula colours.
+
+## 24 December 2026, after the owner's test of version 2
+
+- **Formats have a purpose** (owner's decision): Line teaches functions and features, Code reaches a goal, Code Block models a system, Project is never short. The former blocks and short projects are now Code.
+- **A text** has 10 lines (Line) or at least 20 rows (Code). A Code Block or Project is one text.
+- **No dead ends:** when a choice has no exercise, the setting changed last stays and the others open up.
+- **Sounds** are calculated, so there is no licence to check and no file to load. The sound starts before the screen is drawn.
+- **Timed sessions** stop at the limit. Only exercises typed to the end count as shown.
+- **From memory** hides code but not comments, so the explanation is the question.
+- **Functions in exercises** stand at the end of a text, because MATLAB before R2024a wants that. `check_matlab` writes them to a temporary script.
+- **Own texts** can have 20000 characters, enough for a real program.
+- **The 7-joint project** checks itself: forward kinematics confirms the angles, and small differences confirm the Jacobian.

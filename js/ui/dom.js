@@ -1,3 +1,5 @@
+import { tokens } from '../matlab-tokens.js';
+
 // h('p', { class: 'muted' }, 'text', child) builds an element. Text is always added as text, never as HTML.
 export function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
@@ -10,25 +12,10 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
-// Splits MATLAB code into { text, kind }. Strings are matched first, so a % inside one is not a comment.
-export function tokens(line) {
-  const found = [];
-  let end = 0;
-  for (const m of line.matchAll(/('[^']*')|(%.*)|(\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b)/gi)) {
-    if (m.index > end) found.push({ text: line.slice(end, m.index), kind: '' });
-    found.push({ text: m[0], kind: m[1] ? 'tok-string' : m[2] ? 'tok-comment' : 'tok-number' });
-    end = m.index + m[0].length;
-  }
-  if (end < line.length) found.push({ text: line.slice(end), kind: '' });
-  return found;
-}
-
-const paint = (line) => tokens(line).map((t) => (t.kind ? h('span', { class: t.kind }, t.text) : t.text));
-
-// tabindex lets keyboard users scroll long lines sideways.
+// Code to read on phones, where nobody types. tabindex lets keyboard users scroll it.
 export const listing = (lines) =>
-  h('div', { class: 'listing', tabindex: '0', role: 'group', 'aria-label': 'MATLAB code' },
-    lines.map((line, i) => h('div', { class: 'ln', 'data-n': i + 1 }, paint(line))));
+  h('div', { class: 'code reading', tabindex: '0', role: 'group', 'aria-label': 'MATLAB code' },
+    lines.map((line, i) => h('div', { class: 'ln', 'data-n': i + 1 }, tokens(line).map((t) => (t.kind ? h('span', { class: t.kind }, t.text) : t.text)))));
 
 export function copyButton(text, label = 'Copy code') {
   const button = h('button', { class: 'btn slim', type: 'button', onclick: async () => {
@@ -45,6 +32,6 @@ export function copyButton(text, label = 'Copy code') {
 
 // The small key sign on buttons that also work with a key. Hidden on touch screens.
 export const keySign = (key) => h('span', { class: 'key-sign', 'aria-hidden': 'true' }, key);
-
-// Change this only after the scripts in courses/matlab have been run in real MATLAB.
-export const notRunTag = () => h('span', { class: 'tag' }, 'Not yet run in MATLAB');
+export const signFor = (ch) => ({ ' ': 'Space', '\n': 'Enter' })[ch] ?? ch;
+export const percent = (x) => (x === null ? '–' : `${Math.floor(x * 100)}%`); // floor: 100% must mean perfect
+export const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;

@@ -22,21 +22,19 @@ try {
 <body>
 <a class="skip" href="#main" id="skip">Skip to content</a>
 <header class="top">
-  <a class="brand" href="#/"><span class="brand-key" aria-hidden="true">&gt;&gt;</span><span>MATLAB Typing Academy</span></a>
+  <a class="brand" href="#/practice">MATLAB Typing Academy</a>
   <nav class="nav" aria-label="Main">
     <a href="#/practice" data-nav="practice">Practice</a>
-    <a href="#/lessons" data-nav="lesson">Lessons</a>
+    <a href="#/lessons" data-nav="lessons">Lessons</a>
     <a href="#/custom" data-nav="custom">My texts</a>
     <a href="#/progress" data-nav="progress">Progress</a>
     <a href="#/settings" data-nav="settings">Settings</a>
   </nav>
-  <button class="icon-btn" id="theme" type="button" aria-label="Switch between dark and light theme">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg>
-  </button>
+  <div class="switches"><button class="btn slim" id="sound" type="button">Turn sound on</button><button class="btn slim" id="theme" type="button">Light mode</button></div>
 </header>
 <p class="notice" id="save-warning" role="alert" hidden>This browser could not save your latest changes. They will be lost when you close the page. If you have many texts, delete some.</p>
 <main id="main" tabindex="-1">
-  <div class="card" id="boot">
+  <div class="stack page" id="boot">
     <h1>The app has not started</h1>
     <p>If you opened <code>index.html</code> by double-clicking it, close this tab and double-click <code>start.bat</code> instead. Browsers block this kind of app when it is opened as a plain file.</p>
     <noscript><p>JavaScript is turned off. This site needs it.</p></noscript>
